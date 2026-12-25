@@ -1,0 +1,42 @@
+:root{
+  --bg:#c8402f; --bg2:#8f2a1f; --ink:#fff4ee; --soft:rgba(255,244,238,.16); --line:rgba(255,244,238,.3);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body[data-mode=break]{--bg:#1f7a6b;--bg2:#0f4a41}
+body{
+  min-height:100vh;display:grid;place-items:center;padding:20px;color:var(--ink);
+  background:radial-gradient(circle at 50% 20%,var(--bg),var(--bg2));
+  transition:background .6s;
+}
+.app{width:100%;max-width:460px;text-align:center}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.modes{display:inline-flex;padding:4px;border-radius:999px;background:var(--soft)}
+.modes button{border:0;background:transparent;padding:8px 18px;border-radius:999px;font-weight:500;opacity:.75}
+.modes button:hover{opacity:1}
+.modes .on{background:var(--ink);color:var(--bg2);opacity:1}
+
+.label{margin-top:36px;opacity:.85}
+.time{font-size:clamp(5.5rem,24vw,9rem);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0 28px}
+
+.progress{height:10px;border-radius:10px;background:var(--soft);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--ink);border-radius:10px;transition:width .4s linear}
+
+.controls{display:flex;gap:10px;justify-content:center;margin-top:32px}
+.controls button{flex:1;padding:14px 10px;border-radius:14px;border:1px solid var(--line);background:transparent;font-weight:500;transition:background .15s}
+.controls button:hover:not(:disabled){background:var(--soft)}
+.controls button:disabled{opacity:.4;cursor:default}
+.controls .main{flex:1.4;background:var(--ink);color:var(--bg2);border-color:var(--ink);font-weight:700}
+.controls .main:hover:not(:disabled){background:#fff}
+.controls .main:disabled{opacity:.4}
+
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:28px;font-size:.95rem;opacity:.9}
+.sound{display:flex;gap:8px;align-items:center;cursor:pointer}
+.sound input{accent-color:var(--ink);width:16px;height:16px}
+.hint{margin-top:16px;font-size:.8rem;opacity:.6}
+
+body.finished .time{animation:pulse .8s 3}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){body.finished .time{animation:none}.progress i,body{transition:none}}
